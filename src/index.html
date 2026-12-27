@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frame · Image search</title>
+    <link rel="icon" type="image/svg+xml" href="./img/1.svg" />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a class="brand" href="./" aria-label="Frame home">
+        <img width="35" height="35" src="./img/1.svg" alt="" />
+        Frame
+      </a>
+      <a
+        class="credit"
+        href="https://pixabay.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Powered by <strong>Pixabay</strong>
+        <svg
+          width="15"
+          height="15"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          aria-hidden="true"
+        >
+          <path d="M4 12 12 4M4 4h8v8" />
+        </svg>
+      </a>
+    </header>
+    <main>
+      <section class="search-panel" aria-label="Image search">
+        <div class="intro">
+          <div class="prints" aria-hidden="true"><span></span></div>
+          <h1>Find your next photo<span>.</span></h1>
+        </div>
+
+        <form class="form">
+          <label>
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="10.5" cy="10.5" r="7.5" />
+              <path d="m16 16 5 5" />
+            </svg>
+            <input
+              type="text"
+              name="search-text"
+              placeholder="Search images..."
+              aria-label="Search images"
+              maxlength="100"
+              required
+            />
+          </label>
+          <button type="submit">Search</button>
+        </form>
+
+        <div class="suggestions">
+          Try
+          <button type="button">Mountains</button>
+          <button type="button">Ocean</button>
+          <button type="button">Flowers</button>
+          <button type="button">Cities</button>
+        </div>
+      </section>
+
+      <ul
+        class="gallery"
+        id="gallery"
+        aria-label="Search results"
+        aria-live="polite"
+      ></ul>
+      <button class="load-more" type="button" aria-controls="gallery" disabled>
+        Load more
+      </button>
+      <div class="loader" role="status" aria-label="Loading images"></div>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

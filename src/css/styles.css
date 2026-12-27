@@ -1,0 +1,453 @@
+@import '@fontsource/montserrat/latin-400.css';
+@import '@fontsource/montserrat/latin-500.css';
+@import '@fontsource/montserrat/latin-600.css';
+@import '@fontsource/montserrat/latin-700.css';
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  --accent: #4e75ff;
+  --ink: #1b2038;
+  --muted: #656d84;
+  margin: 0;
+  min-height: 100vh;
+  background-color: #fafbff;
+  color: var(--ink);
+  font:
+    400 16px/1.5 Montserrat,
+    sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+input,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid #879aff;
+  outline-offset: 3px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px clamp(18px, 5vw, 88px);
+}
+
+.brand,
+.credit {
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand {
+  gap: 10px;
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -0.05em;
+}
+
+.credit {
+  gap: 5px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.credit strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.credit:hover strong,
+.credit:hover svg,
+h1 span {
+  color: var(--accent);
+}
+
+main {
+  width: min(1128px, calc(100% - 32px));
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+.search-panel {
+  width: min(100%, 590px);
+  margin: 0 auto 32px;
+  text-align: center;
+}
+
+.intro {
+  padding-top: clamp(32px, 19vh - 60px, 170px);
+}
+
+.prints {
+  position: relative;
+  margin: 0 auto;
+  width: min(100%, 385px);
+  aspect-ratio: 2.45;
+  isolation: isolate;
+}
+
+.prints::before,
+.prints span,
+.prints::after {
+  content: '';
+  position: absolute;
+  width: 43%;
+  height: 85%;
+  top: 10%;
+  border: 6px solid white;
+  border-radius: 14px;
+  box-sizing: border-box;
+  background: center / cover;
+  box-shadow:
+    0 8px 24px #17204322,
+    0 1px 5px #17204312;
+}
+
+.prints::before {
+  left: 3%;
+  transform: rotate(-12deg);
+  background-image: url('../img/beach.jpg');
+}
+
+.prints span {
+  z-index: 1;
+  top: 0;
+  width: 46%;
+  left: 27%;
+  height: 94%;
+  background-image: url('../img/mountains.jpg');
+}
+
+.prints::after {
+  right: 3%;
+  transform: rotate(12deg);
+  background-image: url('../img/flowers.jpg');
+}
+
+h1 {
+  margin: 38px 0 28px;
+  font-size: clamp(26px, 6vw, 48px);
+  letter-spacing: -0.055em;
+  line-height: 1.16;
+}
+
+.form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 7px;
+  background: white;
+  border: 1px solid #d5daea;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px #1f33880c;
+}
+
+.form:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px #4e75ff1c;
+}
+
+.form label {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 12px;
+  padding-left: 12px;
+}
+
+.form svg {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.form input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  border: none;
+  padding: 0;
+  outline: none;
+}
+
+.form input::placeholder {
+  color: var(--muted);
+}
+
+.form button,
+.load-more {
+  padding: 11px 26px;
+  font-weight: 600;
+  color: white;
+  background: var(--accent);
+  border: none;
+  border-radius: 10px;
+  transition: background-color 180ms ease;
+}
+
+.form button:hover,
+.load-more:hover {
+  background: #365fdb;
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  align-items: center;
+  margin-top: 21px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.suggestions button {
+  border: 1px solid #dfe3f1;
+  border-radius: 20px;
+  background: white;
+  padding: 6px 13px;
+  color: #444e69;
+}
+
+.suggestions button:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+main:has(.gallery-item, .loader.is-visible) :is(.intro, .suggestions) {
+  display: none;
+}
+
+body:has(.gallery-item, .loader.is-visible) {
+  background: #fff;
+}
+
+main:has(.gallery-item, .loader.is-visible) .form {
+  max-width: 371px;
+  margin: 0 auto;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+main:has(.gallery-item, .loader.is-visible) .form label {
+  padding: 0;
+}
+
+main:has(.gallery-item, .loader.is-visible) .form svg {
+  display: none;
+}
+
+main:has(.gallery-item, .loader.is-visible) .form input {
+  height: 40px;
+  padding: 7px 15px;
+  border-radius: 4px;
+  border: 1px solid #808080;
+}
+
+main:has(.gallery-item, .loader.is-visible) .form input:focus {
+  border-color: var(--accent);
+}
+
+main:has(.gallery-item, .loader.is-visible) .form button,
+.load-more {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.load-more {
+  display: none;
+  margin: 32px auto 0;
+}
+
+.load-more.is-visible {
+  display: block;
+}
+
+.gallery {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.gallery-item {
+  background: #fff;
+  outline: 1px solid #c0c3ce;
+  outline-offset: -1px;
+  overflow: hidden;
+}
+
+.gallery-link {
+  display: block;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.gallery-link:focus-visible {
+  outline-offset: -3px;
+}
+
+.gallery-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 360 / 152;
+  object-fit: cover;
+  transition: transform 220ms ease;
+}
+
+.gallery-link:hover img {
+  transform: scale(1.05);
+}
+
+.stats {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 4px;
+  margin: 0;
+  padding: 6px 4px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.stats dt {
+  font-weight: 600;
+}
+
+.stats dd {
+  margin: 0;
+  color: #515c78;
+}
+
+/* CSS Loaders · Circle 01 · https://github.com/vineethtrv/css-loader */
+.loader {
+  --color-1: #dce2ff;
+  --color-2: var(--accent);
+  --size: 1px;
+
+  width: calc(48 * var(--size));
+  height: calc(48 * var(--size));
+  border: calc(5 * var(--size)) solid var(--color-1);
+  border-bottom-color: var(--color-2);
+  border-radius: 50%;
+  display: none;
+  margin: 32px auto 0;
+  box-sizing: border-box;
+  animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loader.is-visible {
+  display: block;
+}
+
+@media (min-width: 850px) {
+  body:has(.gallery-item, .loader.is-visible) .header {
+    position: absolute;
+    inset: 36px 0 auto;
+    max-width: 1304px;
+    margin: 0 auto;
+    padding: 0 24px;
+    pointer-events: none;
+  }
+
+  .header a {
+    pointer-events: auto;
+  }
+
+  main:has(.gallery-item, .loader.is-visible) {
+    padding-top: 36px;
+  }
+}
+
+@media (max-width: 980px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 660px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .header {
+    padding-block: 20px;
+  }
+
+  .brand {
+    gap: 6px;
+    font-size: 21px;
+  }
+
+  .credit {
+    font-size: 12px;
+  }
+
+  .prints {
+    width: min(84%, 320px);
+  }
+
+  .form {
+    gap: 4px;
+    padding: 5px;
+  }
+
+  .form label {
+    padding-left: 6px;
+    gap: 7px;
+  }
+
+  .form button {
+    font-size: 14px;
+    padding-inline: 16px;
+  }
+
+  .suggestions {
+    gap: 6px;
+    font-size: 12px;
+  }
+
+  .suggestions button {
+    padding: 5px 8px;
+  }
+}
+
+@media (max-width: 355px) {
+  .stats {
+    font-size: 11px;
+  }
+
+  .suggestions button:last-child {
+    display: none;
+  }
+}
